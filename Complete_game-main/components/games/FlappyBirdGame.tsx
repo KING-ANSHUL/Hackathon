@@ -37,16 +37,16 @@ export const FlappyBirdGame: React.FC<GameProps> = ({ isGameOver: isAppGameOver 
     if (!gameData.ctx) return;
 
     const reset = () => {
-        gameData.bird = { x: 60, y: canvas.height / 2, r: 40, vel: 0 };
-        gameData.pipes = [];
-        gameData.score = 0;
-        gameData.frame = 0;
-        gameData.gameOver = false;
+      gameData.bird = { x: 60, y: canvas.height / 2, r: 40, vel: 0 };
+      gameData.pipes = [];
+      gameData.score = 0;
+      gameData.frame = 0;
+      gameData.gameOver = false;
     };
 
     const flap = () => {
-        if (gameData.gameOver) return;
-        gameData.bird.vel = gameData.FLAP;
+      if (gameData.gameOver) return;
+      gameData.bird.vel = gameData.FLAP;
     };
 
     const spawnPipe = () => {
@@ -66,9 +66,9 @@ export const FlappyBirdGame: React.FC<GameProps> = ({ isGameOver: isAppGameOver 
       gameData.pipes.forEach(pipe => {
         pipe.x -= gameData.SPEED;
         if (
-          gameData.bird.x + gameData.bird.r/2 > pipe.x &&
-          gameData.bird.x - gameData.bird.r/2 < pipe.x + gameData.PIPE_WIDTH &&
-          (gameData.bird.y - gameData.bird.r/2 < pipe.topH || gameData.bird.y + gameData.bird.r/2 > pipe.bottomY)
+          gameData.bird.x + gameData.bird.r / 2 > pipe.x &&
+          gameData.bird.x - gameData.bird.r / 2 < pipe.x + gameData.PIPE_WIDTH &&
+          (gameData.bird.y - gameData.bird.r / 2 < pipe.topH || gameData.bird.y + gameData.bird.r / 2 > pipe.bottomY)
         ) {
           gameData.gameOver = true;
         }
@@ -79,7 +79,7 @@ export const FlappyBirdGame: React.FC<GameProps> = ({ isGameOver: isAppGameOver 
       });
       gameData.pipes = gameData.pipes.filter(p => p.x + gameData.PIPE_WIDTH > 0);
 
-      if (gameData.bird.y + gameData.bird.r/2 > canvas.height || gameData.bird.y - gameData.bird.r/2 < 0) {
+      if (gameData.bird.y + gameData.bird.r / 2 > canvas.height || gameData.bird.y - gameData.bird.r / 2 < 0) {
         gameData.gameOver = true;
       }
     };
@@ -87,8 +87,8 @@ export const FlappyBirdGame: React.FC<GameProps> = ({ isGameOver: isAppGameOver 
     const draw = () => {
       if (!gameData.ctx) return;
       gameData.ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      if(birdVid.style.visibility !== 'visible') birdVid.style.visibility = 'visible';
+
+      if (birdVid.style.visibility !== 'visible') birdVid.style.visibility = 'visible';
       const rect = canvas.getBoundingClientRect();
       birdVid.style.left = `${rect.left + gameData.bird.x}px`;
       birdVid.style.top = `${rect.top + gameData.bird.y}px`;
@@ -98,7 +98,7 @@ export const FlappyBirdGame: React.FC<GameProps> = ({ isGameOver: isAppGameOver 
         gameData.ctx.fillRect(p.x, 0, gameData.PIPE_WIDTH, p.topH);
         gameData.ctx.fillRect(p.x, p.bottomY, gameData.PIPE_WIDTH, canvas.height - p.bottomY);
       });
-      
+
       gameData.ctx.fillStyle = '#fff';
       gameData.ctx.font = '32px Poppins, sans-serif';
       gameData.ctx.textAlign = 'center';
@@ -111,11 +111,11 @@ export const FlappyBirdGame: React.FC<GameProps> = ({ isGameOver: isAppGameOver 
         gameData.ctx.textAlign = 'center';
         gameData.ctx.font = '48px Poppins, sans-serif';
         if (isAppGameOver && !gameData.gameOver) {
-            gameData.ctx.fillText("Time's Up!", canvas.width / 2, canvas.height / 2 - 20);
+          gameData.ctx.fillText("Time's Up!", canvas.width / 2, canvas.height / 2 - 20);
         } else {
-            gameData.ctx.fillText('Game Over', canvas.width / 2, canvas.height / 2 - 20);
-            gameData.ctx.font = '24px Poppins, sans-serif';
-            gameData.ctx.fillText('Click or Space to Restart', canvas.width / 2, canvas.height / 2 + 20);
+          gameData.ctx.fillText('Game Over', canvas.width / 2, canvas.height / 2 - 20);
+          gameData.ctx.font = '24px Poppins, sans-serif';
+          gameData.ctx.fillText('Click or Space to Restart', canvas.width / 2, canvas.height / 2 + 20);
         }
       }
     };
@@ -149,34 +149,35 @@ export const FlappyBirdGame: React.FC<GameProps> = ({ isGameOver: isAppGameOver 
       cancelAnimationFrame(gameData.animationFrameId);
       window.removeEventListener('keydown', handleKeyDown);
       canvas.removeEventListener('mousedown', handleMouseDown);
-      if(birdVid) birdVid.style.visibility = 'hidden';
+      if (birdVid) birdVid.style.visibility = 'hidden';
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAppGameOver]);
 
   return (
     <div className="w-full h-full bg-[#8fe6fb] flex items-center justify-center relative overflow-hidden">
-        <canvas id="game" ref={canvasRef} width="480" height="640"></canvas>
-        <video 
-            id="birdVideo" 
-            ref={birdVideoRef} 
-            src="/bird.mp4" 
-            autoPlay 
-            loop 
-            muted 
-            playsInline 
-            style={{ 
-                position: 'absolute', 
-                top: 0, 
-                left: 0, 
-                transform: 'translate(-50%, -50%)', 
-                width: '80px', 
-                height: '80px', 
-                pointerEvents: 'none', 
-                zIndex: 10,
-                visibility: 'hidden' 
-            }}
-        />
+      <canvas id="game" ref={canvasRef} width="480" height="640"></canvas>
+      <video
+        id="birdVideo"
+        ref={birdVideoRef}
+        src="/icons/bird.webm"
+        type="video/webm"
+        autoPlay
+        loop
+        muted
+        playsInline
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          transform: 'translate(-50%, -50%)',
+          width: '80px',
+          height: '80px',
+          pointerEvents: 'none',
+          zIndex: 10,
+          visibility: 'hidden'
+        }}
+      />
     </div>
   );
 };
